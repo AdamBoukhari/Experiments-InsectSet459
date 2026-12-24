@@ -1,0 +1,365 @@
+{
+  "variante": "lineaire_100",
+  "base": "suite_ctx_40",
+  "candidats": 5,
+  "configuration": {
+    "variante": "suite_ctx_40",
+    "selection": "F1 macro de validation",
+    "poids": {
+      "aves_20k_attention": 0.36,
+      "aves_40k_attention": 0.24,
+      "cnn_pcen": 0.4
+    },
+    "epochs": {
+      "aves_20k": 18,
+      "aves_40k": 10,
+      "attention": 3,
+      "cnn_pcen": 12
+    },
+    "graines_aves": [
+      7030,
+      7031,
+      7032
+    ],
+    "graine_cnn": 7030,
+    "interne": {
+      "AVES": 0.050625,
+      "cRT": 0.050625,
+      "MIL": 0.135,
+      "ArcFace": 0.10125,
+      "prototypes équilibrés": 0.4125,
+      "voisinage ArcFace": 0.25
+    },
+    "index": "74c51ef4da5c3c9a6f1ed61ff8c350cca9f0ec244fe780b927057c05d25968fb",
+    "fichiers": 5290
+  },
+  "methode": "Correction linéaire des logarithmes des cinq probabilités",
+  "protocole": {
+    "environnement_mesure": {
+      "gpu": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+      "versions": {
+        "torch": "2.8.0+cu129",
+        "torchaudio": "2.8.0+cu129",
+        "numpy": "2.5.4",
+        "librosa": "1.0.1",
+        "soundfile": "0.14.0",
+        "esp-aves": "1.0.0",
+        "soxr": "1.2.0"
+      }
+    },
+    "preparation": {
+      "seed": 7030,
+      "couche": 6,
+      "groupes": 100,
+      "segments_par_taux": 128,
+      "trames_par_segment_echantillonne": 128,
+      "kmeans_iterations": 20,
+      "index_sha256": "74c51ef4da5c3c9a6f1ed61ff8c350cca9f0ec244fe780b927057c05d25968fb",
+      "poids": "aves-base-bio.torchaudio.pt",
+      "sous_ensemble_cibles": "train",
+      "taux": [
+        44100,
+        96000,
+        128000,
+        192000
+      ]
+    },
+    "preentrainement": {
+      "maj": 40000,
+      "seed": 7030,
+      "lr": [
+        1e-05,
+        2e-06,
+        0.0005
+      ],
+      "blocs": 4,
+      "segments": {
+        "44100": 412664,
+        "96000": 129392,
+        "128000": 5944,
+        "192000": 91934
+      },
+      "taille_micro_lot": 4,
+      "accumulation": 4,
+      "groupes": 100,
+      "precision": "AMP BF16",
+      "groupes_lr": [
+        "branches",
+        "derniers blocs",
+        "masque et projection"
+      ],
+      "optimiseur": "AdamW",
+      "weight_decay": 0.0001,
+      "clip": 1.0,
+      "longueur_masque_max": 10,
+      "index": "74c51ef4da5c3c9a6f1ed61ff8c350cca9f0ec244fe780b927057c05d25968fb",
+      "exclus_courts": 467,
+      "paliers": [
+        25000,
+        30000,
+        35000,
+        40000
+      ],
+      "passages": [
+        {
+          "graine": 7030,
+          "maj": 6628,
+          "segments": 106037
+        },
+        {
+          "graine": 7031,
+          "maj": 6628,
+          "segments": 106037
+        },
+        {
+          "graine": 7032,
+          "maj": 6628,
+          "segments": 106037
+        },
+        {
+          "graine": 7033,
+          "maj": 6628,
+          "segments": 106037
+        },
+        {
+          "graine": 7034,
+          "maj": 6628,
+          "segments": 106037
+        },
+        {
+          "graine": 7035,
+          "maj": 6628,
+          "segments": 106037
+        },
+        {
+          "graine": 7036,
+          "maj": 232,
+          "segments": 3712
+        }
+      ],
+      "depart": 20000
+    },
+    "sonde": {
+      "index_sha256": "74c51ef4da5c3c9a6f1ed61ff8c350cca9f0ec244fe780b927057c05d25968fb",
+      "critere": "F1 macro moyen au dernier passage sur les trois graines appariées",
+      "normalisation": "Par dimension et par variante sur train, correction 0, échelle 1 si écart-type < 1e-6",
+      "agregation": "Moyenne des probabilités par fichier pondérée par les durées",
+      "appareil": "cpu",
+      "threads": 3,
+      "torch": "2.8.0+cu129",
+      "graines": [
+        7030,
+        7031,
+        7032
+      ],
+      "dimension": 768,
+      "nb_especes": 459,
+      "nb_rares": 190,
+      "rares_max_fichiers_train": 10,
+      "effectifs_segments_fichiers": {
+        "train": [
+          106504,
+          15788
+        ],
+        "validation": [
+          35881,
+          5290
+        ]
+      },
+      "initialisation": "nn.Linear commune par paire, mêmes permutations",
+      "perte": "CE par segment",
+      "optimiseur": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "lot": 256,
+      "clip": 1.0,
+      "passages": 10,
+      "selection_validation": false,
+      "relecture_verifiee": true
+    },
+    "degel_20000": {
+      "maj": 20000,
+      "graines": [
+        7030,
+        7031,
+        7032
+      ],
+      "index": "74c51ef4da5c3c9a6f1ed61ff8c350cca9f0ec244fe780b927057c05d25968fb",
+      "lot": 4,
+      "validation": 16,
+      "blocs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "patience": 3,
+      "lr_tete": 3e-05,
+      "lr_bloc": 2e-06,
+      "weight_decay": 0.0001,
+      "clip": 1.0,
+      "perte": "CE par segment",
+      "optimiseur": "AdamW",
+      "precision": "AMP BF16, trames train FP16, validation FP32",
+      "selection": "Maximum du F1 macro moyen des trois modèles seuls, même époque",
+      "vote_alternatif": "Remplacer la sonde AVES avant adaptation par le modèle évalué"
+    },
+    "degel_40000_et_vote": {
+      "entrainement": {
+        "maj": 40000,
+        "graines": [
+          7030,
+          7031,
+          7032
+        ],
+        "index": "74c51ef4da5c3c9a6f1ed61ff8c350cca9f0ec244fe780b927057c05d25968fb",
+        "lot": 4,
+        "validation": 16,
+        "blocs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "patience": 3,
+        "lr_tete": 3e-05,
+        "lr_bloc": 2e-06,
+        "weight_decay": 0.0001,
+        "clip": 1.0,
+        "perte": "CE par segment",
+        "optimiseur": "AdamW",
+        "precision": "AMP BF16, trames train FP16, validation FP32",
+        "selection": "Maximum du F1 macro moyen des trois modèles seuls, même époque",
+        "vote_alternatif": "Remplacer la sonde AVES avant adaptation par le modèle évalué"
+      },
+      "maj": 40000,
+      "palier": "suite_20000_40000/maj_40000",
+      "projection": 8,
+      "mil": 1,
+      "crt": 3,
+      "nb_episodes": 64,
+      "arc_marge": 0.15,
+      "arc_echelle": 30,
+      "arc_projection": 384,
+      "arc_horizon": 10,
+      "t_proto": 0.07,
+      "t_voisins": 0.04,
+      "exposant": 0.5,
+      "ordre": [
+        "AVES",
+        "cRT",
+        "MIL",
+        "ArcFace",
+        "prototypes équilibrés",
+        "voisinage ArcFace"
+      ],
+      "poids": [
+        5.0625,
+        5.0625,
+        13.5,
+        10.125,
+        41.25,
+        25
+      ],
+      "mesure": "F1 macro, accuracy et espèces avec au moins un fichier correct ou précision et rappel ≥ 50 %.",
+      "regle": "Ajustement sur train. Meilleure époque commune choisie sur la validation. Vote à 25 % fixé avant le test."
+    },
+    "reclassement": {
+      "train": {
+        "fichiers": 15788,
+        "avec_cible": 13578,
+        "sans_cible": 2210,
+        "variables": 91,
+        "plis": [
+          3158,
+          3158,
+          3158,
+          3157,
+          3157
+        ],
+        "justes_avant": 10961
+      },
+      "validation": 5290,
+      "classes": 459,
+      "top5": 4772,
+      "rang_initial": [
+        518,
+        3970,
+        416,
+        197,
+        124,
+        65
+      ],
+      "meilleur": "lineaire_100",
+      "meilleur_top5": "lineaire_100",
+      "repliques": 2000,
+      "seed": 7030,
+      "index": "74c51ef4da5c3c9a6f1ed61ff8c350cca9f0ec244fe780b927057c05d25968fb",
+      "base": "suite_ctx_40",
+      "validation_seule": true,
+      "preentrainement_partage": true
+    }
+  },
+  "test": {
+    "segments": 34086,
+    "mouvements": {
+      "corrections": 154,
+      "nouvelles_erreurs": 123,
+      "gagnees": 11,
+      "perdues": 5,
+      "bien_gagnees": 18,
+      "bien_perdues": 29,
+      "modifiees": 500,
+      "hors_top5": 539,
+      "corrige_2": 126,
+      "corrige_3a5": 28,
+      "f1_en_hausse": 158,
+      "f1_en_baisse": 131
+    },
+    "ic_f1_accuracy": [
+      [
+        0.16940740395279458,
+        2.1456666451605835
+      ],
+      [
+        0.01916075876603429,
+        1.1496455259628249
+      ]
+    ],
+    "repliques": 2000
+  }
+}
