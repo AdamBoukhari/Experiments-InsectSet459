@@ -28,6 +28,8 @@ Experiments-InsectSet459/
 └── CLAP-InsectEffNet/
     ├── InsectCLAP*.ipynb     # CLAP at 48 kHz
     └── InsectEffNet*.ipynb   # InsectEffNet at 44.1, 96, and 192 kHz
+└── Ganchev/
+    └── H_Ganchev.ipynb/    # Ganchev experimentation
 ```
 
 ---
